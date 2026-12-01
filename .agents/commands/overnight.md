@@ -11,7 +11,7 @@ otherwise one numbered message); scheduled wakeup (Claude Code `/loop` or a sche
 scheduled wakeup, say so and record in the plan that work stops when this turn
 ends. Never replace a wakeup with a sleep or polling loop.
 
-For a shared factory checkout, read `factory/EXTERNAL.md` under `FACTORY_ROOT` first
+For a shared factory checkout, read its external-setup notes first
 and use its `PROJECT_ROOT` and `RUN_ROOT`. For an installed copy, the run root is
 the active feature or run directory. Target project rules remain authoritative.
 

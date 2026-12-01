@@ -52,5 +52,5 @@ Review screenshots are not feature artifacts: the Designer and QA write them to
 repository holds the review markdown and no images.
 
 Start `CURRENT.md` from `.agents/templates/CURRENT.md`;
-`node scripts/agents/current-digest.mjs --feature <folder> --run <RUN_ROOT>` checks
+A digest check compares
 it.

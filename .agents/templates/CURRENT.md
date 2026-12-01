@@ -5,7 +5,7 @@ task needs. Refresh it at every hand-off, at every repair-wave close, and before
 session reset. Keep it near 2.5K tokens: link the artifacts, do not paste them.
 
 Copy this file into `features/active/FEAT-XXXX-slug/` when the folder is created.
-`node "$FACTORY_ROOT/scripts/agents/current-digest.mjs" --feature <folder> --run <RUN_ROOT>`
+Rewrite this digest at the end of every stage, from the stage reports, never from memory.
 fails when a heading below is missing, when a template value is still here, or when the
 report named below is not the newest report in `RUN_ROOT/reports`.
 

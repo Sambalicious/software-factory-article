@@ -10,7 +10,7 @@ Route findings at every stage. Keep one persistent run, at most three global rep
 waves, and independent verification. The controller records local attestations; the
 caller owns authorized execution and trustworthy evidence. The controller does not
 launch agents. Split a large candidate into stacked layer PRs with
-`node "$FACTORY_ROOT/scripts/agents/split-layers.mjs"`; it applies each layer's merge-base diff to its
+Each layer's merge-base diff is applied to its
 own paths and fails when a layer reverts a file main moved.
 
 Triage uses `.agents/skills/triage/SKILL.md`. Bugs may proceed with an approved bug

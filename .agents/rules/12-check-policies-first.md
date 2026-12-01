@@ -1,6 +1,6 @@
 # Rule 12 — Check the Policies First (auto-loaded)
 
-Defaults and habit are not policy. On 2026-11-09 a Shoopa run dispatched its Copywriter on a model chosen from habit, and was about to dispatch its builders the same way, instead of the worker tier the Role model policy names. The policy was in `AGENTS.md` all along; nobody read it before choosing. This rule makes the lookup a step, not a hope.
+Defaults and habit are not policy. On 2026-11-09 a run dispatched its Copywriter on a model chosen from habit, and was about to dispatch its builders the same way, instead of the worker tier the Role model policy names. The policy was in `AGENTS.md` all along; nobody read it before choosing. This rule makes the lookup a step, not a hope.
 
 ---
 

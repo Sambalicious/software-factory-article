@@ -1,3 +1,7 @@
+> **Note for this example.** Paths under `scripts/agents/` refer to the factory install,
+> not to this repository. They are listed so you can see what the policy is enforced by;
+> the scripts ship separately.
+
 # Role model policy
 
 Read this when: choosing a tier or model, or adding a dispatch to the ledger. Referenced from [AGENTS.md](../../AGENTS.md).
