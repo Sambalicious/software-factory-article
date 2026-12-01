@@ -1,6 +1,6 @@
 # Output files
 
-Each idea gets its own numbered folder under `features/active/`. When deployed to production, the folder moves to `features/completed/` via the `/complete-feature` skill.
+Each idea gets its own numbered folder under `features/active/`. When deployed to production, the folder moves to `features/completed/` via the `/complete-feature` command.
 
 ```
 features/
@@ -51,6 +51,5 @@ Review screenshots are not feature artifacts: the Designer and QA write them to
 `RUN_ROOT/reports/screenshots/` and name each file in the review document, so the
 repository holds the review markdown and no images.
 
-Start `CURRENT.md` from `.agents/templates/CURRENT.md`;
-A digest check compares
-it.
+Start `CURRENT.md` from `.agents/templates/CURRENT.md`. A digest check compares it with
+the newest report on disk; a stale digest is a blocker.

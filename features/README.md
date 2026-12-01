@@ -26,5 +26,10 @@ PASS on the head commit is not finished.
 - `CURRENT.md` is a digest, not a transcript. If it needs more than a screen, the run is
   not resumable and should be restarted from the last gate.
 
+This is the minimum layout. A larger feature also carries `verify.md`,
+`design-consult.md`, `api-contract.md`, `test-plan.md`, `security-review.md` and
+`design-review.md`; the full list is in `.agents/reference/output-files.md`. Whichever
+layout you use, the review file is the one that decides whether the feature is done.
+
 `active/EXAMPLE-0001-csv-export/` is a worked example of a small feature taken from
 PRD to code review.

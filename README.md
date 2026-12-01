@@ -20,7 +20,8 @@ for the purpose, that shows the shape of each artifact.
 6. The run ends **verified** or with **blockers**. A blocker goes to its causal owner,
    dependent work is invalidated, and the independent branches carry on. Three rounds,
    then a human decides.
-7. Nothing is merged or deployed by the factory. That stays with the person running it.
+7. Nothing is merged or deployed by the factory. That stays with the person running it,
+or with a separate CI gate in the project, which is not part of this repository.
 
 ## Layout
 

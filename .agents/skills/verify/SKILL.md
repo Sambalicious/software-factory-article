@@ -40,8 +40,8 @@ in the database or a value from the API is.
 ## 4. Keep
 
 Save, for each change: the before state, the action, the after state, any console errors
-(must be none), and the commit. Record the commit once, in the feature map, so a later
-edit changes every entry that it invalidates.
+(must be none), and the commit. Record the commit in one place, not in every artifact, so
+a later edit changes one entry instead of several.
 
 ## 5. Clean up
 

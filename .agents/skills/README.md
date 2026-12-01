@@ -21,7 +21,7 @@ not use.
 Two ways to handle that:
 
 - **Prune.** Delete the lines in each role file that name skills you will not install.
-  A role file that points at a missing file is a blocker, so pruning is the safer default.
+  A role file that points at a missing file is skipped, not a blocker, but pruning is the cleaner default.
 - **Replace.** Write your own short version of the few that matter and point the role
   file at it. A good skill is a page, not a library.
 

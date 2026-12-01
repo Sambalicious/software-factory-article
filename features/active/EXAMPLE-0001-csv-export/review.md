@@ -20,7 +20,10 @@ Reviewed commit: `9b7e04d`. Both blockers are closed.
 - The busy flag is cleared in `finally`, and a test covers the 413 path.
 - The stale-filter note was fixed by re-reading the filter at retry time.
 
-Verdict: **PASS**, on `9b7e04d`, by a reviewer that did not write any of the three changes.
+Verdict: PASS
+
+Commit `9b7e04d`. The reviewer wrote none of the three changes. QA and security reports
+are omitted here for brevity; a real run would name them above the verdict.
 
 ## What this file is for
 

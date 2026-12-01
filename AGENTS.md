@@ -38,7 +38,8 @@ file describes and hand off, do not do the whole pipeline yourself.
 
 ## Definition of done
 
-A feature is finished when `features/active/<ID>-<slug>/review.md` records a PASS on the
+A feature is finished when `features/active/<ID>-<slug>/review.md` (or `code-review.md`,
+which the full layout in `.agents/reference/output-files.md` uses) records a PASS on the
 head commit. It is stopped, not finished, when the same file records blockers: each one
 names an owner and the next step, and the run continues after the repair. Nothing else
 counts as done.
