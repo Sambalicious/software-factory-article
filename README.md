@@ -1,48 +1,58 @@
-# A software factory that improves itself
+# A software factory: example project
 
-Draft of an article section for **Software Factory**, and the four figures that go with it.
+A starter repository for the software factory described in [docs/article.md](docs/article.md).
 
-The argument: the model is not the factory. The factory is everything around it — who may decide, who may write, who must check, and when to stop. The last part of that is a retro that audits the factory's own instructions and proposes fixes for the next run.
+This is not the factory itself. There is no controller, no run scripts and no skill library. It is the part that lives in **your** project: the rules, the roles, the pipeline reference and the artifacts a run leaves behind. Copy the parts you want, edit them, and the pipeline works the same way in any repository.
 
-- [`article.md`](article.md) — the draft, including figure captions
-- [`figures/`](figures) — each figure as SVG (source) and PNG (2× for publication)
-- [`figures/build.mjs`](figures/build.mjs) — the generator for all four
+## What a run looks like
 
-## The figures
+1. **Product** writes a PRD from your idea.
+2. **Spec, architecture and design** run in parallel, each from the PRD.
+3. The **API contract** is published. Nobody builds before this exists.
+4. **Builders** run in parallel from the same contract: backend, frontend, infrastructure, threat model, tests.
+5. **Gates** run in order: QA, design review, security, code review. Each gate is a separate session from the work it checks.
+6. The run ends **verified** or with **blockers**. A blocker is assigned to its causal owner, dependent work is invalidated, and the gates run again. Three rounds, then a human decides.
+7. Nothing is merged or deployed by the factory. That stays with the person running it.
 
-Nothing here was made with an image model. Each figure is a hand-written SVG: the printed parts are a mono typeface on an off-white sheet, and the annotations are a second, handwritten layer in pen — circles, ticks, margin notes, a stamp, and a repair loop drawn by hand.
+Figures for each of those steps are in [docs/figures](docs/figures).
 
-That two-voice idea is the point. A diagram made by a single process has one voice, which is why so many of them read as generated. A printed protocol that someone has argued with in the margin reads as a document.
+## Layout
 
-| Figure | File | What it shows |
-|---|---|---|
-| 1 | `fig-1-team.svg` | The roster: twelve agents by default, four on request, the orchestrator absent by design |
-| 2 | `fig-2-pipeline.svg` | One run: parallel work either side of a published contract, gates, and the blocker loop back to its causal owner |
-| 3 | `fig-3-ladder.svg` | The model ladder: agents map to tiers, and a step up is only earned |
-| 4 | `fig-4-failures.svg` | Three incidents, the rule each produced, and the script that now enforces it |
-
-## Rebuilding
-
-The generator has no dependencies. It writes the four SVGs; a headless Chrome renders them to PNG at 2×.
-
-```sh
-node figures/build.mjs
-
-CHROME="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
-"$CHROME" --headless=new --disable-gpu --hide-scrollbars \
-  --force-device-scale-factor=2 --default-background-color=FFFFFFFF \
-  --window-size=1240,1120 \
-  --screenshot="figures/fig-1-team.png" "file://$PWD/figures/fig-1-team.svg"
+```
+AGENTS.md                  navigation pointers the agent reads first
+.agents/
+  rules/                   eight binding rules, numbered
+  reference/               pipeline, roster, model policy, handoff format, resume
+  *.md                     one role file per agent
+  agents/                  advisor, audit and explore subagents
+  commands/                overnight, retro, complete-feature
+  templates/               CURRENT, DESIGN, review brief
+  skills/                  three examples: retro, writing-for-agents, verify
+features/
+  EXAMPLE-0001/            one feature walked through the whole pipeline
+docs/
+  article.md               the article
+  figures/                 four figures, SVG and PNG
 ```
 
-Sheet sizes: 1240×1120 (team), 1240×1320 (run), 1240×1180 (ladder), 1240×1180 (changelog).
+## How to use it
 
-## Notes on accuracy
+1. Copy `.agents/` and `AGENTS.md` into your repository.
+2. Replace the four paths in `AGENTS.md` that point at this project's docs.
+3. Read `.agents/reference/role-model-policy.md` and set the models you actually have. Nothing else in the pipeline names a model.
+4. Create `features/<ID>/` for the first feature and let the Product Manager write `prd.md` there.
+5. Run the retro after the first run. It will tell you which of these files are wrong for your repo, which is the point of the whole exercise.
 
-- Model names and tier assignments are as of November 2026.
-- The verification skill described near the end runs against a throwaway database and a local browser. It is evidence for one change and replaces no test, no review and no release gate.
-- Jella, the product used as the worked example, is at [usejella.com](https://usejella.com/). The waitlist is open.
+## What is deliberately missing
+
+- **The controller.** It caps concurrency and repair rounds and persists run state. It is a separate program, and the pipeline works without it — you just enforce the caps yourself.
+- **The script and hook layer.** `pr-gate`, the dispatch ledger, the model guards. Rules 04 and 12 describe what they enforce; the scripts are specific to each install.
+- **The skills library.** Three skills are included to show the shape. The rest are framework-specific and belong to whichever project needs them.
+
+## Where the rules came from
+
+The files in `.agents/rules/` are the real rules from a working install, unedited apart from anything project-specific. They are short because they are meant to be read in the middle of a task, not studied.
 
 ## Licence
 
-Text and figures © 2026, all rights reserved until publication. `figures/build.mjs` is MIT.
+MIT for the scaffolding and rule files. The article and figures in `docs/` are © 2026, all rights reserved.
