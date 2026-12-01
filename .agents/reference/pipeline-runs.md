@@ -5,7 +5,7 @@ Read this when: running bounded implementation or the fast lane. Referenced from
 ## Bounded implementation runs
 
 For an explicitly requested implementation or repair run, use
-`.agents/skills/factory-loop/SKILL.md` and the local `factory/cli.mjs` controller.
+`.agents/skills/factory-loop/SKILL.md` and the controller that runs it.
 Route findings at every stage. Keep one persistent run, at most three global repair
 waves, and independent verification. The controller records local attestations; the
 caller owns authorized execution and trustworthy evidence. The controller does not

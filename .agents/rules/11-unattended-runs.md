@@ -1,15 +1,15 @@
 # Rule 11 — Unattended Runs Need a Watchdog (auto-loaded)
 
-An unattended run is any stretch where the Candidate is away: overnight goals, "keep going without me", long background batches. On 2026-10-18 a QA subagent stalled one minute into an overnight goal. Nothing checked on it, every later step waited on it, and eight hours produced nothing. This rule makes stalls visible within thirty minutes and keeps one stuck step from freezing the run.
+An unattended run is any stretch where the owner is away: overnight goals, "keep going without me", long background batches. On 2026-10-18 a QA subagent stalled one minute into an overnight goal. Nothing checked on it, every later step waited on it, and eight hours produced nothing. This rule makes stalls visible within thirty minutes and keeps one stuck step from freezing the run.
 
 ---
 
-## Before the Candidate leaves
+## Before the owner leaves
 
-1. **Scheduled watchdog.** Create a recurring check-in (`cron_create`, every 30 minutes) whose prompt runs the check-in steps below. A run is watched only when `cron_list` shows it. Tell the Candidate the watchdog's id and next fire time.
-2. **Run deadline.** Give each slice's controller run a positive `budget.elapsed_ms` (default 12 hours) and each subagent a stated time box in its brief (default 90 minutes of work, then report what is done). The watchdog catches stalls; the run deadline only stops a run that is still working. On 2026-10-21 a 6-hour deadline stopped slice 8b eight minutes before its last gate passed, after provider drops and a mid-run switch of instructions.
-3. **Progress log.** Create `.runs/morning-summary.md` now, with sections *Merged*, *In progress*, *Parked*, *Needs the Candidate*. It is the single place the Candidate reads in the morning.
-4. **Spend cap.** Remind the Candidate that only a provider-side budget (for example a daily LiteLLM key budget) bounds token spend; the controller cannot see tokens.
+1. **Scheduled watchdog.** Create a recurring check-in (`cron_create`, every 30 minutes) whose prompt runs the check-in steps below. A run is watched only when `cron_list` shows it. Tell the owner the watchdog's id and next fire time.
+2. **Run deadline.** Give each slice's controller run a positive `budget.elapsed_ms` (default 12 hours) and each subagent a stated time box in its brief (default 90 minutes of work, then report what is done). The watchdog catches stalls; the run deadline only stops a run that is still working. A deadline that is too tight stops a run that was nearly done: on 2026-10-21 a six-hour deadline ended one eight minutes before its last gate passed.
+3. **Progress log.** Create `RUN_ROOT/morning-summary.md` now, with sections *Merged*, *In progress*, *Parked*, *Needs the owner*. It is the single place the owner reads in the morning.
+4. **Spend cap.** Remind the owner that only a provider-side budget bounds token spend; the controller cannot see tokens.
 
 The run is ready to leave unattended when all four are done and the first check-in has been scheduled.
 
@@ -25,7 +25,7 @@ A check-in is complete when every running subagent is either live or replaced, a
 
 ## Parking
 
-Park a step when it stalls twice, exhausts its repair waves, or needs a decision only the Candidate can make. Write it under *Needs the Candidate* or *Parked* with the evidence and the exact question. Then continue with work that does not depend on it: independent spec updates, docs, later slices whose inputs are unaffected. Stop the run only when nothing left is independent of the parked step.
+Park a step when it stalls twice, exhausts its repair waves, or needs a decision only the owner can make. Write it under *Needs the owner* or *Parked* with the evidence and the exact question. Then continue with work that does not depend on it: independent spec updates, docs, later slices whose inputs are unaffected. Stop the run only when nothing left is independent of the parked step.
 
 ## Cleanup
 
@@ -33,4 +33,4 @@ Every subagent tears down the stacks, browsers and processes it starts before it
 
 ## Ending the run
 
-Before the final report: delete the watchdog (`cron_delete`), confirm no project leftovers are running, and bring `.runs/morning-summary.md` up to date with what merged, what is parked, what needs the Candidate, and cost (estimate or `Actual cost unavailable`).
+Before the final report: delete the watchdog (`cron_delete`), confirm no project leftovers are running, and bring `RUN_ROOT/morning-summary.md` up to date with what merged, what is parked, what needs the owner, and cost (estimate or `Actual cost unavailable`).

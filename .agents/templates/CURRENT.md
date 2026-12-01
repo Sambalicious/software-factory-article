@@ -6,8 +6,8 @@ session reset. Keep it near 2.5K tokens: link the artifacts, do not paste them.
 
 Copy this file into `features/active/FEAT-XXXX-slug/` when the folder is created.
 Rewrite this digest at the end of every stage, from the stage reports, never from memory.
-fails when a heading below is missing, when a template value is still here, or when the
-report named below is not the newest report in `RUN_ROOT/reports`.
+A digest is stale when a heading below is missing, when a template value is still in it,
+or when the report it names is not the newest one on disk.
 
 Reports through: <newest report path>
 
@@ -42,9 +42,9 @@ Write `none` when nothing blocks. An unowned blocker names the role that decides
 
 ## Reports
 
-- [QA report](RUN_ROOT/reports/FEAT-XXXX-qa.md)
-- [Code review](RUN_ROOT/reports/FEAT-XXXX-code-review-<sha>.md)
-- [Security review](RUN_ROOT/reports/FEAT-XXXX-security.md)
+- QA report: `<run-root>/reports/FEAT-XXXX-qa.md`
+- Code review: `<run-root>/reports/FEAT-XXXX-code-review-<sha>.md`
+- Security review: `<run-root>/reports/FEAT-XXXX-security.md`
 
 Link every report a session would otherwise go looking for. The `Reports through:` line
 above names the newest `.md` report under the run root; update it with the digest, so a

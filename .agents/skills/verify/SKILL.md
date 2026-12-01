@@ -40,11 +40,12 @@ in the database or a value from the API is.
 ## 4. Keep
 
 Save, for each change: the before state, the action, the after state, any console errors
-(must be none), and the commit.
+(must be none), and the commit. Record the commit once, in the feature map, so a later
+edit changes every entry that it invalidates.
 
 ## 5. Clean up
 
-Stop the app and remove the container and any codes it created. Evidence stays. Never
+Stop the app and remove the container and any temporary credentials it created. Evidence stays. Never
 stop processes by name; other sessions run the same ones.
 
 ## Report

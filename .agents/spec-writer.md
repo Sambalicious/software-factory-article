@@ -34,8 +34,8 @@ cases, and QA cites the case IDs each test proves.
    on that path. Also ask, for every rule:
    - What if a dependency the behaviour needs fails or times out?
    - What if the action is repeated, done out of order, or done on stale data?
-   - What if two actors act on the same resource at the same time — two buyers on one
-     unit, two webhooks for one order, an owner answer racing a buyer message?
+   - What if two actors act on the same resource at the same time — two users on one
+     record, two callbacks for one event, a reply racing an inbound message?
    Write a case for every answer that changes the observable result. When the PRD
    describes a shared resource, the `concurrent` Coverage row cannot be blank or `n/a`
    unless it names the case or manual check that owns the race.

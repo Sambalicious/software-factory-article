@@ -11,7 +11,7 @@ Idea: [your idea here]
 
 Steps:
 1. Derive the next FEAT-XXXX ID from features/active/ and features/completed/, plus a 2–4 word slug. Create features/active/FEAT-XXXX-slug/.
-2. Follow AGENTS.md Instructions steps 1–8 in order, using the enabled defaults. The pipeline diagram is in .agents/reference/pipeline.md.
+2. Follow `.agents/reference/instructions.md` in order, using the enabled defaults. The pipeline diagram is in .agents/reference/pipeline.md.
 3. Invoke the Copywriter and the SEO Specialist only when their fast-lane triggers apply.
 4. Route blockers through bounded repairs and report verification results and remaining blockers, not release approval.
 

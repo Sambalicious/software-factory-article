@@ -1,22 +1,22 @@
 # Rule 12 — Check the Policies First (auto-loaded)
 
-Defaults and habit are not policy. On 2026-11-09 a run dispatched its Copywriter on a model chosen from habit, and was about to dispatch its builders the same way, instead of the worker tier the Role model policy names. The policy was in `AGENTS.md` all along; nobody read it before choosing. This rule makes the lookup a step, not a hope.
+Defaults and habit are not policy. On 2026-11-09 a run dispatched its Copywriter on a model chosen from habit, and was about to dispatch its builders the same way, instead of the worker tier the Role model policy names. The policy was in the repository all along; nobody read it before choosing. This rule makes the lookup a step, not a hope.
 
 ---
 
 ## Before you dispatch, choose, or start a task
 
-Read the sections of `AGENTS.md` that govern the decision. List headings first, then read only the sections you need (see the context budget in the handoff rules). Do this before each of the following:
+Read the files that govern the decision. List headings first, then read only the
+sections you need. Do this before each of the following:
 
 | You are about to | Check first |
 |---|---|
-| Dispatch a role or subagent | Role activation policy, Role model policy (`.agents/reference/role-model-policy.md`), `.agents/models.json` |
+| Dispatch a role or subagent | `.agents/reference/team-roster.md` for the role, then the tier in `.agents/reference/role-model-policy.md` and `.agents/models.json` |
 | Choose a model, tier, or provider for any task | Role model policy and `.agents/models.json` for your client. Never type a model name from memory |
-| Hand bulk, scoped work to a worker | Worker routing and metrics, then `orchestrator_capabilities` where the client has it |
+| Hand bulk, scoped work to a worker | The worker tier in `.agents/reference/role-model-policy.md`, then whatever capability lookup your client offers |
 | Decide a lane (fast or full) | Fast lane for small fixes, in `.agents/reference/pipeline-runs.md` |
-| Enable or skip Copywriter, SEO, or any opt-in role | Role activation policy |
-| Quote a cost, estimate, or actual | Cost reporting policy |
-| Skip, merge, or reuse a gate | Revision loop, factory-loop skill, rule 02 |
+| Enable or skip Copywriter, SEO, or any opt-in role | The opt-in rows in `.agents/reference/team-roster.md` |
+| Skip, reuse, or re-run a gate | `.agents/reference/revision-loop.md` and rule 02 |
 
 If the client can read the policy, it reads it. If the policy names a tier, provider, or lane, use it. Do not substitute silently. If the named tier or provider is unavailable, say so and ask; never fall back on your own.
 

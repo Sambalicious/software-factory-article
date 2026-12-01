@@ -36,5 +36,5 @@ The shop owner, on a laptop, at the end of the day. Not the buyer, not an operat
 
 ## Open questions
 
-None blocking. The filter semantics are the list's own filter, already defined in
-`features/EXAMPLE-0000/prd.md`.
+None blocking. The filter semantics are the order list's existing filter, which this feature reuses
+rather than redefines.

@@ -1,6 +1,8 @@
-> **Note for this example.** Paths under `scripts/agents/` refer to the factory install,
-> not to this repository. They are listed so you can see what the policy is enforced by;
-> the scripts ship separately.
+> **Note for this example.** Paths under `scripts/agents/` and commands starting
+> `pnpm agents:` or `npm run agents:` belong to the factory install, not to this
+> repository. They are listed so you can see what the policy is enforced by. Without
+> them, read the model for a role out of `.agents/models.json` and pass it by hand,
+> which is the one step that matters.
 
 # Role model policy
 
@@ -28,8 +30,8 @@ tier and its output is worthless at the gate. Resolve the model, pass it, and re
    A revision is an edit, not a regenerated document. A 429 marks the entry failed and keeps
    its tier and model (`pnpm agents:ledger fail --run <run> --role <r> --reason rate_limit`).
 
-The setup, the health check for the local provider and the ledger template are in
-[docs/ops/agent-models.md](../../docs/ops/agent-models.md).
+Keep the dispatch ledger beside the run artifacts; `.agents/templates/` has the
+feature files it refers to.
 
 <!-- tier-table:start (generated from .agents/models.json by npm run agents:sync; edit models.json) -->
 | Tier | claude-code |
@@ -132,13 +134,13 @@ and never run or replace the QA, Security, or code review gates.
 
 Dispatch with `.agents/skills/dispatch-worker/SKILL.md`. The `worker-guard`
 `PreToolUse` hook (`scripts/agents/worker-guard.mjs`) blocks an `Agent` call that
-starts implementation on the lead tier. Set `EVE_ALLOW_LEAD=1` for a deliberate
-override, which downgrades the block to a warning. `pnpm agents:check` runs
+starts implementation on the lead tier. The hook's override flag exists for a
+deliberate exception, and it downgrades the block to a warning. `pnpm agents:check` runs
 `scripts/agents/policy.mjs`, which fails when the tier policy, this rule or the hook
 wiring drifts. The `process-guard` `PreToolUse` hook
 (`scripts/agents/process-guard.mjs`) blocks a Bash `pkill`, `killall`,
 `kill -9 -1` or `pgrep | xargs kill`, so a session stops only the PIDs it started;
-its settings entry is in `factory/EXTERNAL.md`.
+its settings entry lives with the hook.
 
 - Each sub-task states goal, files in scope, acceptance check, and what not to
   touch. Pass only that and the relevant paths, not the session history.
@@ -182,8 +184,8 @@ tier, and tiering never skips or weakens a check.
 
 ## Lean orchestrator session
 
-The orchestrator session is the largest cost line (about 41% of past spend): every
-step re-reads its whole history. Keep it lean:
+The orchestrator session is usually the largest cost line: every step re-reads its
+whole history. Keep it lean:
 
 - One feature per orchestrator session. Start a fresh session for the next feature and
   resume from `features/active/FEAT-XXXX-slug/` and the controller run state.

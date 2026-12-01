@@ -2,7 +2,7 @@
 
 The diagram below is the reference for the default feature pipeline. Opt-in branches
 (Growth, Data Analyst, Pentester, Release Manager) follow the same dependency and
-repair rules; Instructions steps 4, 7, and 8 place them.
+repair rules; steps 4, 7 and 8 of `.agents/reference/instructions.md` place them.
 
 ```
 Your idea
@@ -56,7 +56,7 @@ Backend    Frontend     DevOps     Sec.   QA test       takes copy deck
                 └──────────────┬──────────────┘
                                ▼
                     [7] Security candidate review
-                    (advisor tier, one Opus at a time)
+                    (advisor tier, one session at a time)
                                │
                                ▼
                     [8] Fresh Independent Code Reviewer

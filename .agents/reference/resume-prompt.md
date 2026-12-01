@@ -8,6 +8,6 @@ Continue FEAT-XXXX-slug from features/active/FEAT-XXXX-slug/CURRENT.md. Read onl
 file first. It lists the gate status, open blockers, and the next step.
 
 Do not re-run gates that already passed on the current candidate. Dispatch only the
-pending gates and the open repairs. Keep at most two Opus sessions running at once.
+pending gates and the open repairs. Keep at most two Claude sessions running at once, one of them advisor tier.
 Report verification results and unresolved blockers when the run ends.
 ```

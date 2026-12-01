@@ -10,19 +10,23 @@ file describes and hand off, do not do the whole pipeline yourself.
 - `.agents/reference/team-roster.md` — the agents, who runs by default, who is opt-in.
 - `.agents/reference/role-model-policy.md` — which tier does which job.
 - `.agents/rules/` — eight binding rules. Rules 01, 02, 04 and 05 apply to every agent.
+- `.agents/skills/factory-loop/SKILL.md` — the handoff, gate and blocker protocol, before
+  you dispatch anything.
 
 ## Where things live
 
 - Role files: `.agents/<role>.md`
-- Feature artifacts: `features/<ID>/`
+- Feature artifacts: `features/active/<ID>-<slug>/`
 - Templates: `.agents/templates/`
 - Pipeline and handoff reference: `.agents/reference/`
-- Skills: `.agents/skills/`
+- Skills: `.agents/skills/` — a pointer to a skill that is not installed is skipped, not
+  a blocker
+- Models: `.agents/models.json`, the one place a tier resolves to a model
 
 ## Session rules
 
-- One feature per session. Resume from `features/<ID>/CURRENT.md`; do not replay the
-  transcript.
+- One feature per session. Resume from `features/active/<ID>-<slug>/CURRENT.md`; do not
+  replay the transcript.
 - Before writing anything, check `.agents/rules/12-check-policies-first.md`. Model and
   tool choices are resolved from `.agents/reference/role-model-policy.md`, not from
   habit.
@@ -34,5 +38,7 @@ file describes and hand off, do not do the whole pipeline yourself.
 
 ## Definition of done
 
-A feature is done when `features/<ID>/review.md` records a PASS on the head commit, or
-records blockers with an owner for each. Nothing else counts.
+A feature is finished when `features/active/<ID>-<slug>/review.md` records a PASS on the
+head commit. It is stopped, not finished, when the same file records blockers: each one
+names an owner and the next step, and the run continues after the repair. Nothing else
+counts as done.

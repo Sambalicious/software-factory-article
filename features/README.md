@@ -4,7 +4,7 @@ One folder per feature, named for its ticket. The folder is the unit of work: an
 reads it to resume, a reviewer reads it to check, and a human reads it to decide.
 
 ```
-features/<ID>/
+features/active/<ID>-<slug>/
   prd.md           product manager   — the problem, the users, the criteria
   spec.md          spec writer       — criteria as test cases (when the feature needs it)
   architecture.md  architect         — the contract, decisions, risks, tests
@@ -20,9 +20,11 @@ PASS on the head commit is not finished.
 ## Rules for these files
 
 - The PRD is agreed once. Changes after that are a new decision with a date and a name.
-- `architecture.md` owns the contract. No other file may define a field.
+- `architecture.md` records the contract the architect agreed. The Backend Engineer
+  publishes it; no other file may define a field.
 - `review.md` names its commit. A later edit invalidates the PASS.
 - `CURRENT.md` is a digest, not a transcript. If it needs more than a screen, the run is
   not resumable and should be restarted from the last gate.
 
-`EXAMPLE-0001/` is a worked example of a small feature taken through all five stages.
+`active/EXAMPLE-0001-csv-export/` is a worked example of a small feature taken from
+PRD to code review.
