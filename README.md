@@ -45,7 +45,7 @@ features/
 2. Read `.agents/reference/team-roster.md` and delete the roles you will not run. The
    four opt-in roles are already marked.
 3. Open `.agents/models.json` and set the models you actually have. Every role resolves
-   its model from that file, and nothing else in the pipeline names one.
+   its model from that file, and the tier table in the policy is generated from it.
 4. Prune the skills. `.agents/skills/README.md` explains what the role files expect and
    what to do about the pointers you cannot satisfy.
 5. Create `features/active/<ID>-<slug>/` for the first feature and let the Product
